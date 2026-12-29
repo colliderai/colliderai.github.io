@@ -40,6 +40,7 @@ main{padding:0 16px}.sitebar>div{padding:12px 16px}.sitebar span{gap:16px}
 .actions{gap:8px}.actions a{padding:10px;font-size:13px}.primary{text-align:center;width:100%}
 figure{padding:6px;margin:20px 0}}
 #proposal .tablewrap{margin:10px 0 12px}
+.cover mark{color:inherit;background:linear-gradient(transparent 40%,#ffe88c 40% 92%,transparent 92%);padding:0 .08em;white-space:nowrap;print-color-adjust:exact}
 @page{margin:18mm}
 @media print{
 .sitebar,.actions,footer{display:none}
@@ -71,7 +72,7 @@ figure,table{break-inside:avoid}
 <main>
 <section id="proposal">
 <header class="cover">
-<h1>DeepNuclear-VI &mdash; A proposed foundation model family for nuclear hydrodynamics</h1>
+<h1><mark>DeepNuclear-VI</mark> &mdash; A proposed foundation model family for nuclear hydrodynamics</h1>
 <p class="subtitle">Predicting plasma evolution in light- and heavy-ion collisions</p>
 <p class="byline">ColliderAI Research &middot; Research proposal &middot; 29 December 2026</p>
 </header>
@@ -79,14 +80,14 @@ figure,table{break-inside:avoid}
 <a class="primary" href="#manuscript">Read the Ne+Ne study</a>
 <a href="https://github.com/sandeepiitism/colliderAI">Code repository</a>
 </div>
-<div class="aims" aria-label="Proposed training resources">
-<div><h2>21M to 630M</h2><p>Three proposed model sizes, with 160 million parameters as the initial target for large-scale training.</p></div>
-<div><h2>4 &times; H100 GPUs</h2><p>One training node with 80 GB per GPU and NVLink for distributed training.</p></div>
-<div><h2>1,200 GPU-hours</h2><p>Initial training and evaluation allocation, equivalent to 300 hours on four GPUs.</p></div>
+<div class="aims" aria-label="Proposed capabilities">
+<div><h2>Faster simulations</h2><p>Predict how thousands of candidate collisions evolve in batches before selecting cases for full simulation.</p></div>
+<div><h2>Better simulation inputs</h2><p>Identify which initial energy distributions and plasma properties best explain experimental observations.</p></div>
+<div><h2>Transfer across nuclei</h2><p>Reuse what the model learns from one collision system to reduce the training data needed for another.</p></div>
 </div>
 <div class="summary">
 <h2>Scientific objective</h2>
-<p>Exploring how transport coefficients affect quark&ndash;gluon plasma requires repeated hydrodynamic simulations across many initial conditions. DeepNuclear-VI would predict temperature, energy density, pressure and flow from an early state, transport coefficients and a target time. Researchers could screen settings in batches and use MUSIC to verify promising candidates, reducing the cost of parameter scans.</p>
+<p>How much of the flow we observe after a collision comes from the initial shape of the plasma, and how much comes from its viscosity? Answering this question requires many simulations. DeepNuclear-VI would learn from light- and heavy-ion collisions to predict how temperature, energy density, pressure and flow evolve from an early hydrodynamic state.</p>
 <h3>Proposed DeepNuclear-VI models</h3>
 <div class="tablewrap"><table aria-label="DeepNuclear-VI parameter targets">
 <thead><tr><th scope="col">Model</th><th scope="col">Parameters (target)</th><th scope="col">Purpose</th></tr></thead>
@@ -95,11 +96,11 @@ figure,table{break-inside:avoid}
 <tr><td><strong>DeepNuclear-B (Base)</strong></td><td>160 million</td><td>Large-scale nuclear hydrodynamics</td></tr>
 <tr><td><strong>DeepNuclear-L (Large)</strong></td><td>630 million</td><td>Multi-system collision modelling</td></tr>
 </tbody></table></div>
-<p>These design targets follow the approximate sizes of <a href="https://arxiv.org/abs/2405.19101">Poseidon-T, B and L</a> (21M, 158M and 629M parameters [3]). We will vary training set size and compare accuracy on unseen nuclei, physical observables and compute cost to determine how much model capacity the task requires.</p>
-<p>Our current study fine-tuned Poseidon-T on 5,000 simulated Ne+Ne events. For DeepNuclear-B we propose 100,000 events across light and heavy ions, with ten time pairs per event.</p>
-<h3>Compute and infrastructure requirements</h3>
-<p>We propose one server with four <a href="https://www.nvidia.com/en-us/data-center/h100/">NVIDIA H100 SXM GPUs</a>, 64 CPU cores, 512 GB of RAM, 4 TB of local NVMe storage and 20 TB of shared storage for simulation outputs and checkpoints. Training will use PyTorch distributed data parallelism and BF16 mixed precision.</p>
-<p>For DeepNuclear-B, at an assumed 30 pairs per second across the node, 20 passes over one million pairs take about 185 hours, or 741 GPU-hours. The remaining 459 GPU-hours cover baseline runs and validation. We will budget DeepNuclear-L separately after benchmarking throughput. Generating new MUSIC events requires a separate CPU allocation, sized from measured core-hours per event.</p>
+<h3>Choosing inputs for the next simulation</h3>
+<p>Researchers could vary the shape of the initial energy density and the assumed viscosity, then use DeepNuclear-VI to estimate the resulting flow fields in batches. A particle production model would translate those fields into predictions that can be compared with detector data. A parameter search could then propose new inputs where predictions agree with measurements or where competing explanations diverge most. Researchers would verify those cases with MUSIC.</p>
+<h3>Applications in nuclear physics and astrophysics</h3>
+<p><strong>Quark&ndash;gluon plasma.</strong> Comparing <a href="https://nuclearscience.lbl.gov/research/research-programs/relativistic-nuclear-collisions/relativistic-nuclear-collisions-research/high-energy-heavy-ion-collisions/">collective flow across collision systems</a> could help researchers constrain how plasma viscosity changes with temperature and identify the smallest systems that exhibit fluid-like behaviour.</p>
+<p><strong>Neutron-star matter.</strong> <a href="https://www.nature.com/articles/s41586-022-04750-w">Studies combining heavy-ion collisions and astronomical observations</a> use the relationship between pressure and density to constrain neutron-star radii. Extending DeepNuclear-VI to this problem would require new training and validation on collisions that probe dense, baryon-rich matter.</p>
 <h3>How we will measure the benefit</h3>
 <p>We will compare wall time and compute cost against MUSIC on identical events, grids and time intervals, including data preparation and the share of training cost per scan. We will check field errors, conservation residuals and flow observables on held-out collision systems. The Ne+Ne study below measures prediction accuracy. Solver speedup remains unmeasured.</p>
 </div>
