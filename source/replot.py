@@ -77,3 +77,24 @@ for i,(split,label,c) in enumerate([('development_30','Development (n=30)',navy)
 ax.set(xticks=range(3),xticklabels=labels,ylabel='Mean event-wise RMSE (MeV)',ylim=(0,4.25))
 ax.legend(frameon=False,ncol=2,loc='upper center')
 save(fig,'fig05_two_development_sets')
+
+# Transfer-learning workflow schematic; not an empirical data figure.
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+fig, ax = plt.subplots(figsize=(10.3, 2.58))
+ax.set_xlim(0, 10.3); ax.set_ylim(0, 2.58); ax.axis('off')
+fig.subplots_adjust(left=.01,right=.99,bottom=.01,top=.99)
+stages=[
+    (.08,'SOURCE DOMAIN','Poseidon-T checkpoint','Pretrained on PDE tasks\nGeneric spatial representations','#e7eff6',navy),
+    (2.70,'DOMAIN ADAPTATION','4 → 7 channels','Compatible tensors reused\n4 mismatched tensors reinitialized','#f0f4f5',dark),
+    (5.32,'TARGET DOMAIN','Full fine-tuning','5,000 MUSIC events\nAll 20.78M parameters updated','#e5f3f0',teal),
+    (7.94,'ASSESSMENT','Nuclear hydro prediction','0.4 → 0.8 fm/c\nPreserved development sets','#f0f4f5',dark)]
+for x,tag,label,details,fill,edge in stages:
+    ax.add_patch(FancyBboxPatch((x,.42),2.26,1.72,boxstyle='round,pad=.06,rounding_size=.08',linewidth=1.2,edgecolor=edge,facecolor=fill))
+    ax.text(x+.13,1.92,tag,fontsize=8.5,weight='bold',color=edge,va='top')
+    ax.text(x+.13,1.57,label,fontsize=10.3,weight='bold',color=dark,va='top')
+    ax.text(x+.13,1.19,details,fontsize=8.25,linespacing=1.48,color=dark,va='top')
+for i in range(3):
+    x0=stages[i][0]+2.32; x1=stages[i+1][0]-.07
+    ax.add_patch(FancyArrowPatch((x0,1.28),(x1,1.28),arrowstyle='-|>',mutation_scale=10,lw=1.15,color=dark))
+ax.text(.08,.12,'Schematic of the implemented transfer-learning workflow; no pretrained-vs-random causal comparison is implied.',fontsize=9.4,color='#4f5965',va='bottom')
+save(fig,'fig00_transfer_learning_workflow')

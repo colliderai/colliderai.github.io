@@ -1,7 +1,7 @@
-# Scaling a pretrained neural operator for early-time quark-gluon plasma hydrodynamics in neon-neon collisions
+# Transfer Learning of Poseidon-T for Relativistic Nuclear Hydrodynamics
 
 
-## From 186 to 5,000 simulated ²⁰Ne+²⁰Ne collision events
+## From classical PDE pretraining to quark-gluon plasma evolution in ²⁰Ne+²⁰Ne collisions
 
 
 ColliderAI Research Project — 29 December 2026
@@ -11,10 +11,10 @@ Preliminary research manuscript; not peer reviewed.
 
 
 ## Abstract
-We investigate whether a pretrained neural operator can be adapted to early relativistic hydrodynamic evolution using event-by-event <sup>20</sup>Ne+<sup>20</sup>Ne simulations at √s<sub>NN</sub> = 5.36 TeV. A seven-channel Poseidon-T model predicts six physical fields and their recorded spatial support at proper time 0.8 fm/c from a MUSIC snapshot at 0.4 fm/c. Earlier matched-data comparisons using 186 training events favored a local Fourier neural operator (FNO). In Experiment 04, we fully fine-tune Poseidon-T on 5,000 events, retaining the earlier evaluation subsets. Eight of ten planned epochs were completed; the checkpoint selected by composite validation loss occurs at epoch seven. On the preserved 30-event development set, mean event-wise temperature RMSE decreases from 3.461 to 2.801 MeV (19.07%), and is 6.32% below the historical 186-event FNO result of 2.990 MeV. Mask intersection-over-union increases from 0.638 to 0.726 relative to the earlier Poseidon-T. A reserved ten-event development set exhibits the same ranking. These results are a data-scaling milestone for the complete training configuration, not a matched-budget demonstration of architectural superiority. Independent holdout testing, field-level physics checks and end-to-end solver timing are required before claiming a general nuclear hydrodynamics surrogate.
+Scientific foundation models pretrained on generic partial differential equation (PDE) tasks offer a promising route to cross-domain adaptation in nuclear physics. We investigate transfer learning of Poseidon-T to relativistic hydrodynamic evolution of the quark-gluon plasma in simulated <sup>20</sup>Ne+<sup>20</sup>Ne collisions at √s<sub>NN</sub> = 5.36 TeV. The pretrained four-channel model is adapted to six MUSIC physical fields and a recorded-support mask; compatible checkpoint tensors account for approximately 99.94% of its adapted 20.78 million parameter scalars. All parameters are fine-tuned to predict the later snapshot at τ = 0.8 fm/c from τ = 0.4 fm/c. After feasibility, baseline comparison and optimization studies, Experiment 04 expands training from 186 to 5,000 simulation events. On the preserved 30-event development set, the epoch-seven checkpoint achieves mean temperature RMSE of 2.801 MeV, improving by 19.07% over the earlier Poseidon-T and by 6.32% over the historical 186-event FNO benchmark. Support IoU rises from 0.638 to 0.726 relative to earlier Poseidon-T. The findings establish a preliminary cross-domain adaptation milestone, not a causal estimate of pretraining benefit. Independent holdout testing, randomly initialized controls, matched-budget benchmarks and physical-consistency validation are required.
 
 
-Keywords: heavy-ion collisions; quark-gluon plasma; relativistic hydrodynamics; scientific foundation models; Fourier neural operators; transfer learning; MUSIC.
+Keywords: Poseidon-T; scientific foundation models; transfer learning; nuclear hydrodynamics; quark-gluon plasma; heavy-ion collisions; MUSIC.
 
 
 ## I. INTRODUCTION
@@ -26,22 +26,22 @@ Relativistic hydrodynamics provides a numerical description of the expanding mat
 A standard description evolves the energy-momentum tensor according to conservation, ∇<sub>μ</sub>T<sup>μν</sup> = 0, together with constitutive relations and an equation of state. In Milne coordinates the natural time variable is proper time τ = √(t<sup>2</sup> − z<sup>2</sup>) (c = 1). MUSIC is the numerical hydrodynamic reference used here [1].
 
 
-Neural operators approximate mappings between functions rather than only scalar outcomes. FNOs learn spectral transformations [2]; pretrained operator transformers offer a route to transfer representations between PDE tasks [3]. Stewart and Putschke [4] motivate use of FNOs for relativistic heavy-ion dynamics.
+The central question is whether a scientific foundation model, trained on generic PDE systems, can be adapted to nuclear matter. Poseidon [3] provides a pretrained model whose learned representations can be reused and specialized. Nuclear hydrodynamics presents a distinct target domain; successful adaptation cannot be assumed from performance on classical fluid systems.
 
 
-### A. Research question and scope
+### A. Transfer-learning research question
 
 
-We ask whether transfer of a pretrained scientific model, followed by substantially larger event-by-event fine-tuning, improves temperature and spatial-support prediction in a fixed early-time MUSIC mapping. The learned task is narrower than predicting the entire collision history: its input is an already evolved hydrodynamic snapshot, not the raw pair of colliding nuclei.
+We ask whether Poseidon-T can be adapted from its original PDE pretraining domain to predict early-time relativistic nuclear fluid evolution, and whether enlarging the target-domain event pool improves the adapted model. The input is an already evolved MUSIC snapshot, not a raw collision configuration; the target is a later map of the same event.
 
 
-The present research proceeds through feasibility (Experiment 01), a matched-data FNO comparison (Experiment 02), optimization of the fine-tuning recipe (Experiment 03), and expanded-data training (Experiment 04). The main scientific contribution at this stage is a documented improvement on fixed historical development subsets.
+Our contribution is a documented cross-domain transfer workflow: adapt the model to nuclear field channels, reuse compatible weights, fully fine-tune using a nuclear simulation dataset, then assess performance over a fixed development protocol. The successive experiments isolate practical challenges of adaptation, limited target-domain data and optimization.
 
 
-The reference paper [4] additionally studies Au+Au, extended temporal evolution, and downstream flow and quenching observables. Those results are not reproduced here. The current Ne+Ne study uses a different dataset, mapping horizon, architecture, and evaluation protocol; absolute errors cannot be compared directly across the two studies.
+FNO [2] serves as a local comparison baseline, motivated by the heavy-ion study of Stewart and Putschke [4]. That work investigates Au+Au, longer evolution and downstream observables; it is not reproduced here. Our primary subject is transfer learning of Poseidon-T, with a distinct Ne+Ne dataset and prediction task.
 
 
-## II. DATA AND METHODOLOGY
+## II. NUCLEAR HYDRODYNAMICS DATA AND TASK
 
 
 ### A. Simulation dataset
@@ -68,7 +68,7 @@ Channel means and standard deviations are computed only from active cells in bot
 In Experiment 04 sparse coordinates and float32 field values are cached in SQLite, compressed and reconstructed densely on demand. A historical dataset fingerprint is checked before split expansion.
 
 
-### C. Neural surrogate and baselines
+### C. Target-domain prediction task
 
 
 For event e, let X<sub>e</sub>, Y<sub>e</sub> ∈ ℝ<sup>7×128×128</sup> be the input and target. The learned mapping is
@@ -77,10 +77,10 @@ For event e, let X<sub>e</sub>, Y<sub>e</sub> ∈ ℝ<sup>7×128×128</sup> be t
 Ŷ<sub>e</sub> = G<sub>θ</sub>(X<sub>e</sub>), &nbsp; Δτ = 0.4 fm/c. &nbsp; (1)
 
 
-Poseidon-T [3] is an operator transformer pretrained on PDE tasks. The original four-channel interface is changed to seven channels; four mismatched interface tensors are initialized anew. The adapted model has 20,779,880 trainable parameter scalars, approximately 99.94% compatible with the pretrained checkpoint. All parameters are fine-tuned; no LoRA is used.
+Poseidon-T [3] is a pretrained scientific foundation model for PDE-governed systems. We convert its original four-channel interface to the seven nuclear hydrodynamic channels. This adapts the model to the target variable space while preserving compatible pretrained parameters. Section III describes the transfer and fine-tuning procedure.
 
 
-The local FNO baseline has 4,201,351 real scalars, width 32, 16 Fourier modes, four spectral layers and padding 8. Persistence copies the earlier field and mask. MUSIC is the numerical reference, not a competing trained model.
+The local FNO provides an accuracy reference for context rather than the primary research objective. Its configuration is 4,201,351 real scalars, width 32, 16 modes, four spectral layers and padding 8. Persistence copies the input fields. MUSIC is the numerical reference solution.
 
 
 ### D. Training objective and metrics
@@ -104,7 +104,51 @@ RMSE<sub>e</sub> = √[Σ<sub>i∈Sₑ</sub>(T̂<sub>i</sub>−T<sub>i</sub>)<su
 MAE uses the mean absolute error over S<sub>e</sub>. The reported values are arithmetic means of event-wise metrics, not pooled pixel RMSE. Mask IoU = |Ŝ ∩ S| / |Ŝ ∪ S|, using a logit threshold of zero for Ŝ. Background cells cannot dilute temperature error.
 
 
-## III. EXPERIMENTAL PROGRESSION
+## III. CROSS-DOMAIN TRANSFER OF POSEIDON-T
+
+
+![Figure 1](../figures/fig00_transfer_learning_workflow.png)
+
+**Fig. 1.** Conceptual workflow of the implemented transfer protocol. Compatible parameters are initialized from the pretrained Poseidon-T checkpoint; the adapted seven-channel model is fully fine-tuned using MUSIC event pairs. This is a schematic, not a measurement of transfer benefit.
+
+
+### A. From source physics to target physics
+
+
+Transfer learning reuses parameters learned on a source task to initialize a model for a new target task. Here the source is Poseidon-T, pretrained on generic PDE systems including classical fluid-dynamics tasks [3]. The target is rapid, relativistic evolution of nuclear matter, described by a different physical regime, field definitions and simulation distribution.
+
+
+The motivation is that representations of spatial structure, gradients and coupled field evolution may be useful across PDE-governed systems. This is a research hypothesis rather than proof of shared physical laws: a pretrained classical model does not automatically enforce the relativistic energy-momentum tensor, nuclear equation of state or viscous dynamics.
+
+
+### B. Interface adaptation and weight transfer
+
+
+The source interface takes four channels; the target requires energy density, pressure, temperature, three stored flow components and a recorded-cell mask. Only matching parameter tensors can be initialized directly from the original checkpoint. Four mismatched interface tensors are newly initialized; the adapted model contains 20,779,880 trainable parameter scalars, of which approximately 99.94% are shape-compatible with the pretrained checkpoint.
+
+
+All compatible pretrained parameters provide initialization, not frozen features. The newly initialized interface learns target-domain field semantics; the rest of the model is also updated. We use full fine-tuning rather than LoRA or an adapter-only strategy.
+
+
+### C. Full fine-tuning on nuclear simulations
+
+
+The supervised target samples are pairs of MUSIC fields at two proper times from the same event. Given initial transferred weights θ<sub>0</sub>, the optimization updates all model weights using the masked prediction objective in Eq. (2). The aim is to minimize empirical target-domain loss while retaining useful information encoded in the source initialization.
+
+
+The adapted interfaces and normalization parameters require flexibility to accommodate new channel meanings and ranges, while lower backbone updates can limit abrupt modification of pretrained features. The optimized recipe therefore assigns the backbone 5 × 10<sup>−5</sup> and the interface/normalization groups 5 × 10<sup>−4</sup>, a tenfold difference at initialization, followed by cosine decay.
+
+
+### D. What constitutes evidence of transfer?
+
+
+Successful optimization of a transferred checkpoint shows that the model can be adapted to this target mapping. Improved RMSE with a larger target-domain pool documents progress in the adapted model, but does not identify how much benefit comes specifically from pretraining rather than architecture, data, or optimization.
+
+
+A controlled causal test must train randomly initialized Poseidon-T and pretrained Poseidon-T on identical event splits, optimization budgets and multiple seeds. Comparing against FNO alone cannot isolate the value of source-domain knowledge. The present work establishes feasibility and motivates that next test.
+
+
+## IV. TRANSFER-LEARNING EXPERIMENTS
 
 
 **Table I.** Sequence of model-development experiments. Epoch count is completed training; Experiment 04 was interrupted during epoch nine.
@@ -118,7 +162,7 @@ MAE uses the mean absolute error over S<sub>e</sub>. The reported values are ari
 |04: scaling|5,000|8/10|Expand learning pool; preserve evaluation events|
 
 
-### A. Initial proof of concept
+### A. Initial transfer feasibility
 
 
 The 64-event pilot (44/10/10 training/validation/test) ran for three epochs on a Colab Tesla T4, batch size one with learning rate 3 × 10<sup>−4</sup>. Validation composite loss fell from 1.2170 to 0.2268. An expanded pilot used 186 training events and ten epochs; in the illustrative validation event hydro_results_144, temperature RMSE decreased from 6.620 to 4.101 MeV (38.05%) and IoU increased from 0.5114 to 0.7143. These are single-event results, not population estimates.
@@ -139,21 +183,21 @@ In Experiment 03 the 186-event split remained fixed and both models trained for 
 FNO improved to 2.990 MeV while Poseidon-T reached 3.461 MeV. The reported paired difference of +0.471 MeV (95% bootstrap interval [0.277, 0.723]) favored FNO. Continued decrease of training loss while validation loss increased after epoch nine was consistent with overfitting on the small training pool.
 
 
-Figure 1 shows an archived spatial prediction from this stage. It demonstrates the type of grid-level comparison required for later experiments, but is not evidence of a new Experiment 04 field prediction.
+Figure 2 shows an archived spatial prediction from this stage. It demonstrates the type of grid-level comparison required for later experiments, but is not evidence of a new Experiment 04 field prediction.
 
 
-![Figure 1](../figures/fig01_historical_fields.png)
+![Figure 2](../figures/fig01_historical_fields.png)
 
-**Fig. 1.** Archived Experiment 03 map for development event hydro_results_1874. From left: MUSIC temperature at 0.4 and 0.8 fm/c, FNO and Poseidon-T predictions at 0.8 fm/c, and absolute errors on recorded reference cells. The preserved image is historical, not a simulated or newly inferred Experiment 04 map.
+**Fig. 2.** Archived Experiment 03 map for development event hydro_results_1874. From left: MUSIC temperature at 0.4 and 0.8 fm/c, FNO and Poseidon-T predictions at 0.8 fm/c, and absolute errors on recorded reference cells. The preserved image is historical, not a simulated or newly inferred Experiment 04 map.
 
 
-## IV. EXPERIMENT 04: LARGE-SCALE FINE-TUNING
+## V. EXPERIMENT 04: LARGE-SCALE FINE-TUNING
 
 
 ### A. Expanded training allocation
 
 
-The hypothesis is that exposure to more event configurations can improve generalization of the fine-tuned operator. The training pool retains the historical 186 events and reaches 5,000 eligible events (26.88×). All 70 historical validation/evaluation events are excluded from training. New disjoint validation and holdout allocations are reserved deterministically per centrality bin, approximately 2% each relative to the new training allocation.
+The hypothesis is that fine-tuning the transferred Poseidon-T on a broader nuclear hydrodynamics event pool can improve its adaptation to the target domain. The training pool retains the historical 186 events and reaches 5,000 eligible events (26.88×). All 70 historical validation/evaluation events are excluded from training. New disjoint validation and holdout allocations are reserved deterministically per centrality bin, approximately 2% each relative to the new training allocation.
 
 
 Validation used the historical validation events plus the new validation events. The exact realized bin counts, new split sizes and event hashes are not available in the supplied aggregate evidence. They must be recovered from the runtime manifests before an independent holdout analysis.
@@ -168,17 +212,17 @@ The adapted pretrained model was fully fine-tuned using AdamW, FP32 and batch si
 The Colab GPU session disconnected during epoch nine. Eight epochs completed (40,000 training-event presentations). The best checkpoint was epoch seven (35,000 presentations) at composite validation loss 0.136593. Epoch eight loss was 0.136606, and its temperature RMSE was slightly lower. Early stopping did not terminate the run.
 
 
-![Figure 2](../figures/fig02_learning_curves.png)
+![Figure 3](../figures/fig02_learning_curves.png)
 
-**Fig. 2.** Training and validation composite loss. Vertical dashed lines mark the selected checkpoints (Experiment 03 epoch 9; Experiment 04 epoch 7). The validation composition and normalization differ between experiments, so the absolute loss levels are not a controlled cross-experiment comparison.
-
-
-![Figure 3](../figures/fig03_validation_diagnostics.png)
-
-**Fig. 3.** Experiment 04 validation temperature RMSE, mask IoU and reported learning-rate trajectories for completed epochs. The vertical marker at epoch seven identifies the checkpoint selected by composite loss, not by the smallest temperature error.
+**Fig. 3.** Training and validation composite loss. Vertical dashed lines mark the selected checkpoints (Experiment 03 epoch 9; Experiment 04 epoch 7). The validation composition and normalization differ between experiments, so the absolute loss levels are not a controlled cross-experiment comparison.
 
 
-## V. TEMPERATURE AND SUPPORT RESULTS
+![Figure 4](../figures/fig03_validation_diagnostics.png)
+
+**Fig. 4.** Experiment 04 validation temperature RMSE, mask IoU and reported learning-rate trajectories for completed epochs. The vertical marker at epoch seven identifies the checkpoint selected by composite loss, not by the smallest temperature error.
+
+
+## VI. TARGET-DOMAIN PREDICTION RESULTS
 
 
 **Table II.** Mean event-wise metrics for the preserved development subsets (30 and reserved 10). Lower temperature errors and higher support IoU are desirable. Values are rounded from reported aggregate results.
@@ -196,20 +240,20 @@ The Colab GPU session disconnected during epoch nine. Eight epochs completed (40
 |E04 Poseidon-T|5,000|10|3.074|2.525|0.767|
 
 
-![Figure 4](../figures/fig04_development_benchmark.png)
+![Figure 5](../figures/fig04_development_benchmark.png)
 
-**Fig. 4.** Trained-model comparison on the historical 30-event set. Experiment 04 has the lowest recorded temperature errors and highest recorded-support IoU. Persistence is listed in Table II but excluded from the chart to retain resolution among trained models.
+**Fig. 5.** Trained-model comparison on the historical 30-event set. Experiment 04 has the lowest recorded temperature errors and highest recorded-support IoU. Persistence is listed in Table II but excluded from the chart to retain resolution among trained models.
 
 
-![Figure 5](../figures/fig05_two_development_sets.png)
+![Figure 6](../figures/fig05_two_development_sets.png)
 
-**Fig. 5.** Mean temperature RMSE on both preserved subsets. The 5,000-event checkpoint reverses the historical FNO/Poseidon-T ranking. Bars are aggregate means; paired event-level Experiment 04 records are unavailable, so no invented confidence intervals are shown.
+**Fig. 6.** Mean temperature RMSE on both preserved subsets. The 5,000-event checkpoint reverses the historical FNO/Poseidon-T ranking. Bars are aggregate means; paired event-level Experiment 04 records are unavailable, so no invented confidence intervals are shown.
 
 
 Relative to E03 Poseidon-T, E04 reduces the 30-event RMSE by <b>19.07%</b> and MAE by 18.87%, with IoU increasing by 8.74 percentage points. Relative to E03 FNO, RMSE improves by <b>6.32%</b>, MAE by 5.71% and IoU by 8.08 points. On the reserved ten events, RMSE improves by 12.93% versus the earlier Poseidon-T and 7.36% versus the historical FNO. Both subsets have been previously evaluated.
 
 
-## VI. DISCUSSION AND COMPUTATIONAL PERFORMANCE
+## VII. DISCUSSION: TRANSFER LEARNING AND HPC
 
 
 **Table III.** Historical training-loop time and single-event inference. E02/E03 timings used Colab Tesla T4 (FP32, batch one, 10 warmups, 30 repeats). E04 inference was not measured under that protocol; no solver-to-AI speedup is available.
@@ -221,13 +265,13 @@ Relative to E03 Poseidon-T, E04 reduces the 30-event RMSE by <b>19.07%</b> and M
 |E04 Poseidon-T (8 epochs)|10,806.96 s (3.00 h)|Not measured comparably|
 
 
-### A. What the larger training pool establishes
+### A. Transfer learning and target-domain scaling
 
 
-Experiment 04 demonstrates an improved operating point for Poseidon-T. The greater pool can expose the model to more event configurations and reduce sensitivity to a narrow training sample, but the measured improvement belongs to the entire E04 configuration. Dataset composition, normalization, occupancy weighting, schedule horizon and completed epoch count change along with dataset size.
+Experiment 04 demonstrates improved prediction by a Poseidon-T checkpoint adapted to relativistic nuclear hydrodynamics. More target-domain examples may help specialize reused generic PDE representations, but the measured gain belongs to the complete E04 configuration. Dataset composition, normalization, mask weighting, schedule and epoch count also change.
 
 
-The historical ranking reversal therefore supports additional study, not an isolated causal estimate of scaling, statistical significance, or transfer learning. A 5,000-event FNO benchmark and randomly initialized Poseidon-T control are not yet available. Earlier paired intervals cannot be reused for the new checkpoint.
+The primary milestone is successful cross-domain fine-tuning at larger scale. We cannot yet quantify the incremental value of pretraining because randomly initialized Poseidon-T was not evaluated under the same conditions. A matched 5,000-event FNO is also absent, and earlier paired confidence intervals do not apply to E04.
 
 
 ### B. Practical compute and HPC motivation
@@ -251,10 +295,10 @@ The next critical step is to freeze the selected checkpoint and evaluate once on
 A nested training-size study, with fixed evaluation and split protocol, can distinguish data scaling from other changes. Compare pretrained and randomly initialized Poseidon-T, then extend to longer proper-time intervals, new collision species and independent physical observables.
 
 
-## VII. CONCLUSION
+## VIII. CONCLUSION
 
 
-Full fine-tuning of a pretrained scientific operator on 5,000 collision events yields a meaningful preliminary milestone: 2.801 MeV temperature RMSE on the preserved 30-event subset, a 19.07% improvement relative to the earlier Poseidon-T and 6.32% relative to the historical FNO. The finding is limited to the learned 0.4-to-0.8 fm/c MUSIC mapping and development evaluations. It motivates rigorous independent and matched-budget testing; it does not establish a general nuclear-matter foundation model or MUSIC replacement.
+This work demonstrates the feasibility of adapting Poseidon-T from generic PDE pretraining to early-time relativistic nuclear hydrodynamics. Full fine-tuning on 5,000 Ne+Ne events yields 2.801 MeV temperature RMSE on the preserved 30-event subset, a 19.07% improvement over earlier Poseidon-T. The historical FNO comparison provides context. The milestone motivates further scientific foundation-model adaptation in nuclear physics, but independent validation, pretrained-vs-random controls and physics checks are needed before claiming a general nuclear-matter foundation model or a MUSIC replacement.
 
 
 ## APPENDIX A: TRAINING LOG AND REPRODUCIBILITY
@@ -286,7 +330,7 @@ Reported artifacts in Google Drive: poseidon_best.pt (79.62 MiB, epoch 7), posei
 ### B. Publication data and provenance
 
 
-The accompanying website package contains benchmark CSVs, the reported E04 history and checkpoint summary, archived E02/E03 training and latency records, paired summaries, manifests, the historical E03 field-map PNG, regenerated aggregate plots (PNG and vector PDF) and plot source. E04 results originate from the supplied recovered checkpoint/CPU evaluation report; they have not been independently rerun for this manuscript.
+The accompanying website package contains benchmark CSVs, the reported E04 history and checkpoint summary, archived E02/E03 training and latency records, paired summaries, manifests, the historical E03 field-map PNG, regenerated aggregate plots, a transfer-workflow schematic (PNG and vector PDF), and plot source. E04 results originate from the supplied recovered checkpoint/CPU evaluation report; they have not been independently rerun for this manuscript.
 
 
 ## REFERENCES

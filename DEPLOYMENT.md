@@ -1,72 +1,54 @@
-# Publish ColliderAI research on GitHub Pages
+# Publish the revised Poseidon-T transfer-learning manuscript
 
-This ZIP contains a standalone, responsive research article, a seven-page journal-style PDF, five figures, the underlying reported data, a plot-reproduction script, and editable manuscript sources.
+This revision reframes the research around **Transfer Learning of Poseidon-T for Relativistic Nuclear Hydrodynamics**. The original measured results, data and archived field map are preserved. The paper now contains eight pages and six figures, including a new conceptual transfer-learning workflow (not experimental results).
 
-## 1. Publish the folder without replacing your homepage
+## Update colliderai.github.io
 
-1. Extract the ZIP.
-2. In your local clone of the GitHub Pages repository that serves https://sandeepiitism.github.io/, copy the **entire** `colliderai-research/` directory into the currently configured publishing source.
-   - If Pages uses the repository root, place it alongside your existing root `index.html`.
-   - If Pages uses `/docs`, place it in `docs/colliderai-research/` instead.
-   - If Pages uses a custom GitHub Actions build, copy the folder into the directory that the workflow publishes.
-3. For a root-based Pages deployment, commit and push:
+1. Extract this ZIP into the root of your local `colliderai.github.io` repository, not a nested subfolder.
+2. Allow replacement of matching files. Do not remove the repository's `.git/` folder or unrelated project files. The existing README.md is not included or overwritten.
+3. The extracted files should appear directly at the root:
+
+```text
+.nojekyll
+index.html
+paper.pdf
+DEPLOYMENT.md
+figures/
+data/
+source/
+```
+
+4. In Git Bash, check and commit the revised files:
 
 ```bash
 git status
-git add colliderai-research/
-git commit -m "Publish ColliderAI Experiment 04 research manuscript"
+git add index.html paper.pdf DEPLOYMENT.md .nojekyll figures/ data/ source/
+git commit -m "Reframe research around Poseidon-T transfer learning"
 git push origin main
 ```
 
-Use your actual configured publishing branch if it is not `main`.
+5. Wait for the new Pages deployment to complete in the repository's Actions tab. Refresh the site and PDF.
 
-After GitHub Pages deploys, open:
+Expected URLs after successful deployment:
 
-- Research page: https://sandeepiitism.github.io/colliderai-research/
-- Direct PDF: https://sandeepiitism.github.io/colliderai-research/paper.pdf
+- https://colliderai.github.io/
+- https://colliderai.github.io/paper.pdf
 
-These are **expected URLs after deployment**, not live URLs verified by this package.
+The ZIP contains a static HTML site and a PDF. No web build, React installation, server or custom domain is required. GitHub Pages must be configured to publish `main` from `/ (root)`.
 
-## 2. Link from your existing homepage
+## Reproducibility
 
-Add a link to your existing navigation or research section:
+The `data/` directory contains the previously supplied benchmark CSVs, training histories and manifests. `source/replot.py` regenerates the four data plots and conceptual transfer-workflow schematic; the original historical E03 spatial field map is preserved as a PNG.
 
-```html
-<a href="/colliderai-research/">ColliderAI — Experiment 04 research</a>
-```
-
-No existing homepage is included or overwritten. All internal article, plot and data links use relative paths. The top-left brand link returns to your existing published homepage.
-
-## 3. Contents
-
-- `colliderai-research/index.html` — complete web article, responsive layout, PDF and evidence downloads
-- `colliderai-research/paper.pdf` — full 7-page manuscript
-- `colliderai-research/figures/` — 5 article figures (original archived E03 PNG and four regenerated aggregate figures in PNG and PDF)
-- `colliderai-research/data/` — reported benchmark, training, timing, paired summaries and manifests
-- `colliderai-research/source/manuscript.md` — editable manuscript text
-- `colliderai-research/source/experiment_record.md` — previous project record, with relative data links adapted to the folder layout
-- `colliderai-research/source/assets/` — original archived project figures
-- `colliderai-research/source/replot.py` — regenerate four aggregate figures from included data
-- `colliderai-research/source/build_paper.py` — regenerate the manuscript PDF, HTML and Markdown
-- `colliderai-research/source/requirements.txt` — Python build dependencies
-
-## 4. Reproduction / manuscript updates
-
-In a Python environment with DejaVu fonts available at `/usr/share/fonts/truetype/dejavu` (or adjust the font paths in the script):
+With Python dependencies from `source/requirements.txt` and DejaVu fonts available at the configured path in `source/build_paper.py`:
 
 ```bash
-cd colliderai-research
-python -m pip install -r source/requirements.txt
 python source/replot.py
 python source/build_paper.py
 ```
 
-For editing the final paper and web article consistently, update the text and tables in `source/build_paper.py`, then regenerate. The four data-driven plots are regenerated by `source/replot.py`; the source text and reported metrics are preserved in the CSVs and previous project record. This is a publication package, not the original model training code or a complete independent rerun package.
+This builds the web page, PDF and editable Markdown manuscript. The original training notebook, raw event fields, checkpoints, and full E04 manifests are not bundled.
 
-## 5. Before formal submission
+## Manuscript status
 
-The manuscript uses the project byline **ColliderAI Research Project** rather than inventing individual authors, affiliations or contact details. Replace it with verified authorship and affiliations before formal submission.
-
-Experiment 04 results are derived from user-reported recovered checkpoint and CPU evaluation aggregates. Prior evaluation subsets have been inspected previously. The FNO comparison is historical (186 training events, versus 5,000). Exact new validation/holdout counts, per-centrality manifests, original notebook, checkpoint files, and Experiment 04 event-level predictions are not bundled. Do not interpret the historical Experiment 03 field map as an Experiment 04 prediction. To support stronger scientific claims, complete independent holdout testing, matched-data FNO training, paired uncertainty, all-field physics validation, and comparable GPU/solver timing.
-
-The package is marked **preliminary / not peer reviewed**. It does not claim journal publication or arXiv submission.
+This is a preliminary research manuscript, not peer reviewed. The research demonstrates that the transferred checkpoint can be successfully fine-tuned for the selected nuclear-hydrodynamics mapping; a randomly initialized Poseidon-T control is required to quantify specifically the value of pretraining. The historical FNO uses a smaller training budget (186 vs 5,000 events). Both reported subsets are previously evaluated development subsets. Actual authorship and affiliations must be verified before submission.
