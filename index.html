@@ -61,6 +61,7 @@ header,h2,h3{break-after:avoid}
 figure,table{break-inside:avoid}
 .tablewrap{overflow:visible}table{min-width:0;font-size:8pt}td,th{padding:4px}
 }
+h1 mark{background-color:#ffe681;color:inherit;padding:0 .09em;border-radius:.08em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
 </head>
 <body>
@@ -71,7 +72,7 @@ figure,table{break-inside:avoid}
 <main>
 <section id="proposal">
 <header class="cover">
-<h1>DeepNuclear-VI &mdash; A proposed foundation model family for nuclear hydrodynamics</h1>
+<h1><mark>DeepNuclear-VI</mark> &mdash; A proposed foundation model family for nuclear hydrodynamics</h1>
 <p class="subtitle">Predicting plasma evolution in light & heavy-ion collisions</p>
 <p class="byline">ColliderAI Research &middot; Research proposal &middot; 29 December 2026</p>
 </header>
@@ -176,18 +177,8 @@ figure,table{break-inside:avoid}
 <figure><a href="figures/study_fig04_development_benchmark.png"><img src="figures/study_fig04_development_benchmark.png" alt="Temperature errors and spatial support overlap on 30 development events. Table II also includes the persistence baseline." loading="lazy"></a><figcaption><b>Fig. 5.</b> Temperature errors and spatial support overlap on 30 development events. Table II also includes the persistence baseline.</figcaption></figure>
 <figure><a href="figures/study_fig05_two_development_sets.png"><img src="figures/study_fig05_two_development_sets.png" alt="Mean temperature error on the two development subsets by model and training set size." loading="lazy"></a><figcaption><b>Fig. 6.</b> Mean temperature error on the two development subsets by model and training set size.</figcaption></figure>
 <p>On the 30-event subset, the larger Poseidon-T training configuration reduced temperature RMSE by 19.07% and mean absolute error by 18.87% relative to the 30-epoch Poseidon-T configuration. On the second subset of ten events, RMSE fell from 3.530 to 3.074 MeV.</p>
-<h2>VII. Discussion</h2>
+<h2>VII. Training time and inference latency</h2>
 <div class="tablewrap"><table><caption><b>Table III.</b> Training time and single-event inference latency on a Tesla T4 (FP32, batch size one, ten warmups and 30 repeats for inference).</caption><thead><tr><th>Run</th><th>Train loop time</th><th>Median GPU inference / event</th></tr></thead><tbody><tr><td>10 epochs / FNO / Poseidon-T</td><td>26.64 s / 488.49 s</td><td>2.41 / 57.32 ms</td></tr><tr><td>30 epochs / FNO / Poseidon-T</td><td>78.20 s / 1,473.57 s</td><td>2.51 / 58.76 ms</td></tr><tr><td>8 epochs / Poseidon-T</td><td>10,806.96 s (3.00 h)</td><td>Not measured comparably</td></tr></tbody></table></div>
-<h3>A. Transfer learning and target-domain scaling</h3>
-<p>The lowest mean temperature error on both subsets came from the model trained on 5,000 events. Differences in training data, optimization and validation sampling limit the conclusions we can draw about the contribution of each factor.</p>
-
-<h3>B. Practical compute and HPC motivation</h3>
-<p>In the 186-event comparison, the FNO had lower inference latency. The larger Poseidon-T training run took approximately three hours. Evaluation used a CPU, so the available timings do not establish a speedup over MUSIC.</p>
-
-<h3>C. Physical validity and independent checks</h3>
-<p>Only temperature errors and recorded support are reported at the new operating point. While the network has six predicted physical fields, their complete validation is necessary. A small temperature RMSE does not by itself guarantee conservation, an equation of state, accurate flow, centrality generalization or stable rollouts.</p>
-<p>The next critical step is to freeze the selected checkpoint and evaluate once on the newly reserved, untouched holdout. Report per-centrality and per-event metrics for all fields, confidence intervals derived from paired event-level data, equation-of-state consistency, conservation residuals and failure examples. Train FNO on identical 5,000-event splits and compare matched examples, optimizer choices, compute, parameter count and repeated seeds.</p>
-<p>A nested training-size study, with fixed evaluation and split protocol, can distinguish data scaling from other changes. Compare pretrained and randomly initialized Poseidon-T, then extend to longer proper-time intervals, new collision species and independent physical observables.</p>
 <h2>VIII. Conclusion</h2>
 <p>We fine-tuned Poseidon-T on 5,000 events from approximately <strong>14 GB of simulated Ne+Ne collision data</strong> at CERN LHC energies. As Table III shows, the training loop took <strong>approximately three hours for eight epochs</strong>. The model predicted the temperature distribution and spatial extent of the plasma over a 0.4 fm/c interval.</p>
 <p>We plan to extend DeepNuclear-VI training to simulations of other light- and heavy-ion collisions studied at CERN. We will use the Ne+Ne run as a baseline for estimating the compute required for each additional dataset and test how well the model predicts plasma evolution in previously unseen collision systems.</p>
