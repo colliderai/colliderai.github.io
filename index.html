@@ -11,7 +11,23 @@
 <h1>Bjorken-one</h1><h2>A foundation model for nuclear hydrodynamics</h2>
 <p>A compact, from-scratch scientific model learning the early evolution of quark–gluon plasma in ultrarelativistic heavy-ion collisions. Built to explore how physics-informed AI can accelerate nuclear-matter research.</p>
 <div class="button-row"><a class="btn primary" href="scale.html">See the 5,000-event results →</a><a class="btn secondary" href="architecture.html">Explore the architecture</a></div></div>
-<div class="hero-side"><span>Scientific setting</span><strong>²⁰Ne + ²⁰Ne</strong><span>√s<sub>NN</sub> = 5.36 TeV</span><strong>τ = 0.4 → 0.8 fm/c</strong><span>Six evolving physical fields + recorded support</span><strong>Trained from scratch</strong><span>Foundation-model research prototype</span></div></div>
+<aside class="models" aria-label="Bjorken-one model sizes">
+  <details name="model" open>
+    <summary><strong>Bjorken-one Tiny</strong><span>Measured</span><b>6.72M parameters</b></summary>
+    <p>Validated on the current fixed-horizon task.</p>
+    <div>Width 256 · 8 blocks · 8 heads<br>Single Tesla T4 demonstrated</div>
+  </details>
+  <details name="model">
+    <summary><strong>Bjorken-one Medium</strong><span>Planned</span><b>51.36M parameters</b></summary>
+    <p>Initial scale-up for more diverse simulation states.</p>
+    <div>Width 512 · 16 blocks · 16 heads<br>24–40 GB GPU planning target</div>
+  </details>
+  <details name="model">
+    <summary><strong>Bjorken-one Large</strong><span>Planned</span><b>171.68M parameters</b></summary>
+    <p>Higher-capacity multi-system exploration.</p>
+    <div>Width 768 · 24 blocks · 24 heads<br>48–80 GB GPU planning target</div>
+  </details>
+</aside></div>
 <figure class="hero-figure"><a href="assets/temperature-event.png" aria-label="Open full-resolution temperature figure"><img src="assets/temperature-event.png" alt="Actual MUSIC initial and target temperature, Bjorken-one predicted temperature and error for hydro_results_1874"></a><figcaption>Actual 5,000-event checkpoint prediction · hydro_results_1874 · MUSIC target support · temperatures in MeV. Not an experimental detector image.</figcaption></figure>
 </div></div>
 <div class="metrics"><div class="wrap metric-row"><div class="metric"><strong>6.72M</strong><span>Tiny model parameters</span></div><div class="metric"><strong>5,000</strong><span>Training collisions</span></div><div class="metric"><strong>2.966 MeV</strong><span>Development temperature RMSE</span></div><div class="metric"><strong>33.2%</strong><span>Lower RMSE than the 186-event run</span></div></div></div>
