@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 790" width="900" height="790" role="img" aria-labelledby="title">
+<title id="title">Bjorken-one Tiny architecture and schematic multi-head attention</title>
+<style>text{font:16px "Segoe UI",Arial,sans-serif;fill:#c0d6dc;text-anchor:middle}.label{font-size:14px;font-weight:700;letter-spacing:1.6px;fill:#91e1ce}.bold{font-size:18px;font-weight:600;fill:white}.head{fill:#092535;font-weight:700}</style>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path fill="#89dbc8" d="M0 0L7 3.5 0 7Z"/></marker></defs>
+<rect width="900" height="790" fill="#092535"/>
+<text x="450" y="43" style="font:30px Georgia,serif;fill:white">Bjorken-one Tiny</text>
+<rect x="30" y="70" width="212" height="78" rx="9" fill="#123746" stroke="#35606b"/>
+<text class="bold" x="136.0" y="102">Input · 0.4 fm/c</text>
+<text class="" x="136.0" y="128">7 × 128 × 128</text>
+<rect x="276" y="70" width="348" height="78" rx="9" fill="#123746" stroke="#35606b"/>
+<text class="bold" x="450.0" y="102">4 × 4 patch embedding · stride 4</text>
+<text class="" x="450.0" y="128">Add learned position + time embeddings</text>
+<rect x="658" y="70" width="212" height="78" rx="9" fill="#123746" stroke="#35606b"/>
+<text class="bold" x="764.0" y="102">Fine token grid</text>
+<text class="" x="764.0" y="128">32 × 32 · width 256</text>
+<path d="M242 109H272" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M624 109H654" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M764 148V181" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="185" width="840" height="445" rx="9" fill="#0c2e3e" stroke="#35606b"/>
+<text class="label" x="450" y="215">TRANSFORMER   /   8 ALTERNATING BLOCKS</text>
+<rect x="52" y="234" width="89" height="43" rx="9" fill="#155553" stroke="#35606b"/>
+<text class="" x="96.5" y="261">1  Local</text>
+<rect x="153" y="234" width="89" height="43" rx="9" fill="#254661" stroke="#35606b"/>
+<text class="" x="197.5" y="261">2  Global</text>
+<rect x="254" y="234" width="89" height="43" rx="9" fill="#155553" stroke="#35606b"/>
+<text class="" x="298.5" y="261">3  Local</text>
+<rect x="355" y="234" width="89" height="43" rx="9" fill="#254661" stroke="#35606b"/>
+<text class="" x="399.5" y="261">4  Global</text>
+<rect x="456" y="234" width="89" height="43" rx="9" fill="#155553" stroke="#35606b"/>
+<text class="" x="500.5" y="261">5  Local</text>
+<rect x="557" y="234" width="89" height="43" rx="9" fill="#254661" stroke="#35606b"/>
+<text class="" x="601.5" y="261">6  Global</text>
+<rect x="658" y="234" width="89" height="43" rx="9" fill="#155553" stroke="#35606b"/>
+<text class="" x="702.5" y="261">7  Local</text>
+<rect x="759" y="234" width="89" height="43" rx="9" fill="#254661" stroke="#35606b"/>
+<text class="" x="803.5" y="261">8  Global</text>
+<text class="" x="450" y="308">Local   ·   16 windows of 8 × 8 tokens each</text>
+<text class="" x="450" y="333">Global   ·   4 × 4 pooling → 64 tokens → residual update to the fine grid</text>
+<path d="M54 355H846" stroke="#35606b"/>
+<text class="label" x="450" y="385">INSIDE A BLOCK   /   SCHEMATIC</text>
+<text class="" x="450" y="416">Project tokens into queries, keys and values</text>
+<path d="M450 425V439M107 439H793" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M107 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="68" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="107" y="486">H1</text>
+<path d="M107 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M205 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="166" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="205" y="486">H2</text>
+<path d="M205 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M303 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="264" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="303" y="486">H3</text>
+<path d="M303 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M401 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="362" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="401" y="486">H4</text>
+<path d="M401 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M499 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="460" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="499" y="486">H5</text>
+<path d="M499 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M597 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="558" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="597" y="486">H6</text>
+<path d="M597 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M695 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="656" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="695" y="486">H7</text>
+<path d="M695 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M793 439V456" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="754" y="460" width="78" height="40" rx="9" fill="#a4e7d8" stroke="#35606b"/>
+<text class="head" x="793" y="486">H8</text>
+<path d="M793 500V519" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<path d="M107 519H793M450 519V531" fill="none" stroke="#89dbc8" stroke-width="1.6"/>
+<text class="bold" x="450" y="552">Concatenate 8 parallel heads × 32 features → project to width 256</text>
+<path d="M450 564V580" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text class="bold" x="450" y="607">Feed-forward network   ·   256 → 1,024 → 256</text>
+<path d="M450 630V660" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="664" width="840" height="52" rx="9" fill="#123746" stroke="#35606b"/>
+<text class="bold" x="450" y="696">Layer norm   →   Transposed convolution   →   3 × 3 local refinement</text>
+<path d="M450 716V740" fill="none" stroke="#89dbc8" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text class="bold" x="450" y="765">Output at 0.8 fm/c   ·   Six residual field predictions + support logit   ·   7 × 128 × 128</text>
+</svg>
