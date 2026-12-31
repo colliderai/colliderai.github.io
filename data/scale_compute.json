@@ -1,0 +1,35 @@
+{
+  "training": {
+    "model": "Bjorken-one Tiny",
+    "parameters": 6720238,
+    "epochs_completed": 10,
+    "epochs_max": 10,
+    "stopped_early": false,
+    "terminal": true,
+    "best_epoch": 8,
+    "best_val_loss": 0.136890380944197,
+    "initial_validation": {
+      "loss": 2.0072218088003306,
+      "temperature_rmse_MeV": 55.640079938448395,
+      "mask_iou": 0.7454320687514085
+    },
+    "current_epoch": 11,
+    "completed_events_in_current_epoch": 0,
+    "training_seconds": 1916.7597161840013,
+    "validation_seconds": 11.82948493099957,
+    "peak_gpu_gib": 0.19707632064819336,
+    "eos_active": [
+      true,
+      true
+    ]
+  },
+  "latency": {
+    "model": "Bjorken-one Tiny",
+    "device": "Tesla T4",
+    "best_epoch": 8,
+    "median_ms": 8.32424300006096,
+    "p95_ms": 8.502413350311144,
+    "batch_size": 1,
+    "scope": "warmed forward only; excludes transfer and MUSIC runtime"
+  }
+}

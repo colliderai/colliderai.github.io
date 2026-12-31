@@ -1,0 +1,11 @@
+model,value
+energy_density_mean_event_rmse,0.095342
+pressure_mean_event_rmse,0.020278
+temperature_mean_event_rmse,4.441818
+flow_x_mean_event_rmse,0.135685
+flow_y_mean_event_rmse,0.129799
+stored_longitudinal_flow_mean_event_rmse,0.079895
+mean_mask_iou,0.652705
+mean_eos_pred_energy_coverage,0.861492
+eos_pressure_mean_event_rmse,0.021383
+eos_temperature_mean_event_rmse,4.252977

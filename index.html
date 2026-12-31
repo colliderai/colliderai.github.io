@@ -1,221 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepNuclear-VI | Nuclear hydrodynamics | ColliderAI</title>
-<meta name="description" content="DeepNuclear-VI is a proposed foundation model family for simulating light- and heavy-ion collisions and studying the properties of nuclear matter.">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8f9;color:#172231;font:16px/1.7 Georgia,serif}a{color:#176c66;text-underline-offset:3px}a:focus-visible{outline:3px solid #c46c28;outline-offset:3px}.sitebar{background:#fff;border-bottom:1px solid #d9e0e4;font:14px/1.4 system-ui,sans-serif}.sitebar>div{max-width:1080px;padding:18px 24px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:750;color:#172231;text-decoration:none}.sitebar span{display:flex;gap:22px;flex-wrap:wrap}figure{margin:26px 0 36px;background:#fff;border:1px solid #dce2e6;padding:16px;border-radius:8px}figure img{display:block;width:100%;height:auto}figcaption{font:13px/1.55 system-ui,sans-serif;color:#52616d;margin-top:13px}.tablewrap{overflow:auto;margin:24px 0 28px}table{width:100%;border-collapse:collapse;background:#fff;font:13px/1.45 system-ui,sans-serif;min-width:540px}caption{text-align:left;margin-bottom:8px;color:#52616d}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #e0e6e9}th{background:#344b5b;color:#fff}tr:nth-child(even){background:#f0f4f5}
-main{max-width:1080px;margin:auto;padding:0 24px}
-article,.summary{max-width:860px;margin:auto;overflow-wrap:anywhere}
-h1,h2,h3{line-height:1.18;text-wrap:balance}
-h2{font-size:25px;margin:1.8em 0 .5em}
-h3{font-size:19px;margin:1.6em 0 .5em}
-p{margin:.6em 0 1em}
-#proposal{padding:48px 0 56px}
-.cover{text-align:center;max-width:900px;margin:auto;padding-bottom:28px;border-bottom:1px solid #d9e0e4}
-h1{font-size:clamp(32px,4.2vw,48px);line-height:1.14;letter-spacing:-.024em;margin:0}
-.subtitle{font-size:21px;line-height:1.45;color:#49616d;margin:20px auto 14px;text-wrap:balance}
-.byline,footer{font:14px/1.6 system-ui,sans-serif;color:#52616d;margin:0}
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:22px auto 30px}
-.actions a{font:600 14px/1.4 system-ui,sans-serif;border:1px solid #176c66;border-radius:7px;padding:11px 16px;text-decoration:none}
-.actions a:hover{background:#e3efed}
-.actions .primary{background:#176c66;color:white}
-.actions .primary:hover{background:#11554f}
-.aims{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 36px}
-.aims div{border:1px solid #d9e0e4;border-radius:8px;background:white;padding:20px}
-.aims h2{margin:0 0 9px;color:#176c66;font:600 22px/1.25 system-ui,sans-serif;letter-spacing:-.025em}
-.aims p{font:14px/1.55 system-ui,sans-serif;color:#49616d;margin:0}
-.summary h2{margin-top:0}
-.summary h3{margin-top:1.2em}
-article{border-top:1px solid #c4d0d6;padding:44px 0}
-article header p{font:600 13px/1.5 system-ui,sans-serif;color:#176c66;letter-spacing:.08em;text-transform:uppercase;margin:0}
-#study-title{font-size:clamp(28px,3.5vw,38px);letter-spacing:-.02em;margin:12px 0 24px}
-footer{text-align:center;margin:32px 0}
-@media(max-width:700px){
-main{padding:0 16px}.sitebar>div{padding:12px 16px}.sitebar span{gap:16px}
-#proposal{padding:32px 0}.subtitle{font-size:18px}.byline{font-size:13px}
-.aims{grid-template-columns:1fr;gap:10px}.aims div{padding:16px}.aims h2{font-size:20px}
-.actions{gap:8px}.actions a{padding:10px;font-size:13px}.primary{text-align:center;width:100%}
-figure{padding:6px;margin:20px 0}}
-#proposal .tablewrap{margin:10px 0 12px}
-@page{margin:18mm}
-@media print{
-.sitebar,.actions,footer{display:none}
-body{background:white;font-size:10.5pt;line-height:1.4}
-main,section,article{padding:0;margin:0;max-width:none;border:0}
-#proposal{break-after:page;padding:0;font-size:10pt;line-height:1.29}
-#proposal h1{font-size:21pt}
-.summary h3{margin:9pt 0 3pt;font-size:11pt}
-.summary p{margin:4pt 0 6pt}
-.summary h2{font-size:13pt}
-#proposal .aims{margin:10pt 0}
-#proposal .aims p{font-size:8.5pt}
-.cover{padding-bottom:12pt}.subtitle{font-size:13pt;margin:10pt 0}.byline{font-size:9pt}
-.aims{grid-template-columns:repeat(3,1fr);margin:16pt 0;gap:8pt}
-.aims div{padding:8pt}.aims h2{font-size:12pt}.aims p{font-size:9pt}
-h1,#study-title{font-size:25pt}
-h2{font-size:15pt}h3{font-size:12pt}
-header,h2,h3{break-after:avoid}
-figure,table{break-inside:avoid}
-.tablewrap{overflow:visible}table{min-width:0;font-size:8pt}td,th{padding:4px}
-}
-h1 mark{background-color:#ffe681;color:inherit;padding:0 .09em;border-radius:.08em;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.app-title{text-align:center;margin:1.2em 0 .8em}
-.aims svg{display:block;width:72px;fill:none;stroke:#176c66;stroke-width:1.8;margin:0 0 14px}
-.aims div{border-top:3px solid #176c66}
-.workflow{display:flex;list-style:none;align-items:center;gap:12px;margin:16px 0;padding:16px;background:#e4f2f0;border-radius:8px;color:#114f4b;font:600 14px/1.4 system-ui,sans-serif}
-.workflow li{display:flex;align-items:center;justify-content:space-around;flex:1;text-align:center}
-.workflow li+li:before{content:"\2192";font-size:21px;margin-right:10px}
-@media screen and (max-width:700px){
-.workflow{flex-direction:column;gap:4px}.workflow li{flex-direction:column}.workflow li+li:before{content:"\2193";margin:0}
-.aims svg{width:52px;margin-bottom:8px}}
-@media print{
-.app-title{margin:8pt 0;font-size:13pt}
-#proposal .aims{margin:6pt 0 10pt}
-.aims svg{width:34pt;margin-bottom:4pt}
-.workflow{font-size:9pt;margin:5pt 0;padding:4pt}
-.workflow li+li:before{font-size:12pt}}
-</style>
-</head>
-<body>
-<nav class="sitebar" aria-label="Research"><div>
-<a class="brand" href="#proposal">ColliderAI Research</a>
-<span><a href="#manuscript">Manuscript</a><a href="paper.pdf" title="Archived technical report">PDF</a></span>
-</div></nav>
-<main>
-<section id="proposal">
-<header class="cover">
-<h1><mark>DeepNuclear-VI</mark> &mdash; A proposed foundation model family for nuclear hydrodynamics</h1>
-<p class="subtitle">Predicting plasma evolution in light & heavy-ion collisions</p>
-<p class="byline">ColliderAI Research &middot; Research proposal &middot; 29 December 2026</p>
-</header>
-<div class="actions">
-<a class="primary" href="#manuscript">Read the Ne+Ne study</a>
-<a href="https://github.com/sandeepiitism/colliderAI">Code repository</a>
-</div>
-<h2 class="app-title" id="applications">Applications in nuclear physics and astrophysics</h2>
-<div class="aims" aria-labelledby="applications" role="group">
-<div>
-<svg viewBox="0 0 80 48" aria-hidden="true"><g transform="rotate(-22 40 24)"><ellipse cx="40" cy="24" rx="34" ry="18"/><ellipse cx="40" cy="24" rx="24" ry="13"/><ellipse cx="40" cy="24" rx="13" ry="7" fill="#ffda79"/></g></svg>
-<h2>Plasma viscosity</h2><p>Compare predicted flow with particle measurements to constrain how the viscosity of quark&ndash;gluon plasma changes as it cools.</p>
-</div>
-<div>
-<svg viewBox="0 0 80 48" aria-hidden="true"><circle cx="29" cy="24" r="20"/><circle cx="51" cy="24" r="20"/><path fill="#ffda79" d="M40 7.3a20 20 0 0 1 0 33.4 20 20 0 0 1 0-33.4Z"/></svg>
-<h2>Collision geometry</h2><p>Vary the overlap of two nuclei and the initial energy distribution to find which starting conditions best explain observed particle patterns.</p>
-</div>
-<div>
-<svg viewBox="0 0 80 48" aria-hidden="true"><circle cx="40" cy="24" r="18" fill="#d8eeeb"/><ellipse cx="40" cy="24" rx="37" ry="7" transform="rotate(-20 40 24)"/><path d="M32 2l16 44"/><circle cx="40" cy="24" r="5" fill="#ffda79"/></svg>
-<h2>Neutron-star matter</h2><p>With new training on dense, baryon-rich matter, collision studies could help <a href="https://www.nature.com/articles/s41586-022-04750-w">constrain neutron-star radii</a> by relating pressure to density.</p>
-</div>
-</div>
-<div class="summary">
-<h2>How DeepNuclear-VI could accelerate simulations</h2>
-<ol class="workflow">
-<li>Sample initial conditions</li>
-<li>Predict plasma evolution</li>
-<li>Verify with MUSIC</li>
-</ol>
-<p>Researchers could screen candidate collisions in batches, then run full hydrodynamic simulations where predictions differ most or best match measurements. A shared model trained across light and heavy nuclei could also reduce the number of new simulations needed to study another ion species.</p>
-<h3>Proposed DeepNuclear-VI models</h3>
-<div class="tablewrap"><table aria-label="DeepNuclear-VI parameter targets">
-<thead><tr><th scope="col">Model</th><th scope="col">Parameters (target)</th><th scope="col">Purpose</th></tr></thead>
-<tbody>
-<tr><td><strong>DeepNuclearVI-T (Tiny)</strong></td><td>21 million</td><td>Proof of concept and single-GPU training</td></tr>
-<tr><td><strong>DeepNuclearVI-B (Base)</strong></td><td>160 million</td><td>Large-scale nuclear hydrodynamics</td></tr>
-<tr><td><strong>DeepNuclearVI-L (Large)</strong></td><td>630 million</td><td>Multi-system collision modelling</td></tr>
-</tbody></table></div>
-<h3>How we will measure the benefit</h3>
-<p>We will compare wall time and compute cost against MUSIC on identical events, grids and time intervals, including data preparation and the share of training cost per scan. We will check field errors, conservation residuals and flow observables on held-out collision systems. The Ne+Ne study below measures prediction accuracy. Solver speedup remains unmeasured.</p>
-</div>
-</section>
-<article id="manuscript">
-<header><p>Research study &middot; Relativistic hydrodynamics</p>
-<h2 id="study-title">Transfer learning with Poseidon-T for hydrodynamic prediction in neon&ndash;neon collisions</h2></header>
-<p><strong>Abstract.</strong> We adapted Poseidon-T to predict six hydrodynamic fields and their spatial support in simulated <sup>20</sup>Ne+<sup>20</sup>Ne collisions at a nucleon-pair energy of 5.36 TeV [5]. Given a MUSIC snapshot at 0.4 fm/c, the model predicts the same event at 0.8 fm/c. On 30 development events, the mean event-wise root mean square error in temperature fell from 3.461 MeV for the model trained on 186 events to 2.801 MeV after fine-tuning on 5,000 events. The mean intersection over union of the predicted and reference support masks rose from 0.638 to 0.726.</p>
-<h2>I. Introduction</h2>
-<p>Relativistic hydrodynamics provides a numerical description of the expanding matter produced in high-energy nucleus-nucleus collisions. The early hot medium, often described as a quark-gluon plasma (QGP), converts spatial pressure gradients into collective motion. Simulations of many fluctuating collision geometries are therefore valuable in studies of nuclear matter and its transport properties.</p>
-<p>A standard description evolves the energy-momentum tensor according to conservation, ∇<sub>μ</sub>T<sup>μν</sup> = 0, together with constitutive relations and an equation of state. In Milne coordinates the natural time variable is proper time τ = √(t<sup>2</sup> − z<sup>2</sup>) (c = 1). MUSIC is the numerical hydrodynamic reference used here [1].</p>
-<p>The central question is whether a scientific foundation model, trained on generic PDE systems, can be adapted to nuclear matter. Poseidon [3] provides a pretrained model whose learned representations can be reused and specialized. Nuclear hydrodynamics presents a distinct target domain; successful adaptation cannot be assumed from performance on classical fluid systems.</p>
-<h3>A. Transfer-learning research question</h3>
-<p>We ask whether Poseidon-T can be adapted from its original PDE pretraining domain to predict early-time relativistic nuclear fluid evolution, and whether enlarging the target-domain event pool improves the adapted model. The input is an already evolved MUSIC snapshot, not a raw collision configuration; the target is a later map of the same event.</p>
-<p>Our contribution is a documented cross-domain transfer workflow: adapt the model to nuclear field channels, reuse compatible weights, fully fine-tune using a nuclear simulation dataset, then assess performance over a fixed development protocol. The successive experiments isolate practical challenges of adaptation, limited target-domain data and optimization.</p>
-<p>FNO [2] serves as a local comparison baseline, motivated by the heavy-ion study of Stewart and Putschke [4]. That work investigates Au+Au, longer evolution and downstream observables; it is not reproduced here. Our primary subject is transfer learning of Poseidon-T, with a distinct Ne+Ne dataset and prediction task.</p>
-<h2>II. Simulation data and prediction task</h2>
-<h3>A. Simulation dataset</h3>
-<p>The public event-level dataset [5] is generated using IP-Glasma + JIMWLK + MUSIC + UrQMD for <sup>20</sup>Ne+<sup>20</sup>Ne at √s<sub>NN</sub> = 5.36 TeV. Each hydro_results_&lt;event_id&gt; directory contains the binary evolution_all_xyeta.dat record. The initial benchmark uses the peripheral centrality archive C90-100.tar.gz; the expanded pool proceeds through centrality archives in predetermined order from peripheral toward more central bins.</p>
-<p>One event supplies one supervised pair: the recorded map at τ<sub>0</sub>=0.4 fm/c and the same event at τ<sub>1</sub>=0.8 fm/c. This is event-wise learning, not training on a chronological sequence of event identifiers. Events lacking either required snapshot are excluded.</p>
-<p>The preprocessing reconstructs recorded cells on the source grid and takes a fixed 128 × 128 central crop. The initial peripheral sample has a 150 × 150 grid with 0.2 fm transverse spacing. The seven channels are energy density, pressure, temperature, stored x and y transverse-flow components, stored longitudinal-flow component and a binary recorded-cell mask.</p>
-<h3>B. Splitting and normalization</h3>
-<p>We partition at event level. For the original 256 events the split is 186 training, 30 validation, 30 development evaluation and 10 reserved development evaluation. The latter two remain fixed in later stages. They are previously inspected development subsets, not untouched independent tests.</p>
-<p>Channel means and standard deviations are computed only from active cells in both training snapshots. Normalized inactive cells are set to zero; the binary mask remains unchanged. The mask encodes recorded support rather than a proof of physical vacuum outside it. No held-out event enters normalization.</p>
-<p>For the expanded training set, sparse coordinates and float32 field values are cached in SQLite, compressed and reconstructed densely on demand. A historical dataset fingerprint is checked before split expansion.</p>
-<h3>C. Target-domain prediction task</h3>
-<p>For event e, let X<sub>e</sub>, Y<sub>e</sub> ∈ ℝ<sup>7×128×128</sup> be the input and target. The learned mapping is</p>
-<p>Ŷ<sub>e</sub> = G<sub>θ</sub>(X<sub>e</sub>), &nbsp; Δτ = 0.4 fm/c. &nbsp; (1)</p>
-<p>Poseidon-T [3] is a pretrained scientific foundation model for PDE-governed systems. We convert its original four-channel interface to the seven nuclear hydrodynamic channels. This adapts the model to the target variable space while preserving compatible pretrained parameters. Section III describes the transfer and fine-tuning procedure.</p>
-<p>The local FNO provides an accuracy reference for context rather than the primary research objective. Its configuration is 4,201,351 real scalars, width 32, 16 modes, four spectral layers and padding 8. Persistence copies the input fields. MUSIC is the numerical reference solution.</p>
-<h3>D. Training objective and metrics</h3>
-<p>Training uses masked MSE over normalized physical fields on target support and weighted binary cross-entropy for predicted support logits:</p>
-<p>L = MSE<sub>mask</sub> + 0.2 BCE<sub>w</sub>. &nbsp; (2)</p>
-<p>The positive-class weight is clip((1−f)/f, 1, 1000), where f is training target-mask occupancy. This addresses sparsity. No explicit energy-momentum conservation or equation-of-state residual is included.</p>
-<p>For each event, predicted temperature is de-normalized and converted from GeV to MeV. The RMSE is evaluated over the set S<sub>e</sub> of reference recorded cells regardless of predicted support:</p>
-<p>RMSE<sub>e</sub> = √[Σ<sub>i∈Sₑ</sub>(T̂<sub>i</sub>−T<sub>i</sub>)<sup>2</sup> / |S<sub>e</sub>|]. &nbsp; (3)</p>
-<p>MAE uses the mean absolute error over S<sub>e</sub>. The reported values are arithmetic means of event-wise metrics, not pooled pixel RMSE. Mask IoU = |Ŝ ∩ S| / |Ŝ ∪ S|, using a logit threshold of zero for Ŝ. Background cells cannot dilute temperature error.</p>
-<h2>III. Cross-domain transfer of Poseidon-T</h2>
-<figure><a href="figures/fig00_transfer_learning_workflow.png"><img src="figures/fig00_transfer_learning_workflow.png" alt="Conceptual workflow of the implemented transfer protocol. Compatible parameters are initialized from the pretrained Poseidon-T checkpoint; the adapted seven-channel model is fully fine-tuned using MUSIC event pairs. This is a schematic, not a measurement of transfer benefit." loading="lazy"></a><figcaption><b>Fig. 1.</b> Conceptual workflow of the implemented transfer protocol. Compatible parameters are initialized from the pretrained Poseidon-T checkpoint; the adapted seven-channel model is fully fine-tuned using MUSIC event pairs. This is a schematic, not a measurement of transfer benefit.</figcaption></figure>
-<h3>A. From source physics to target physics</h3>
-<p>Transfer learning reuses parameters learned on a source task to initialize a model for a new target task. Here the source is Poseidon-T, pretrained on generic PDE systems including classical fluid-dynamics tasks [3]. The target is rapid, relativistic evolution of nuclear matter, described by a different physical regime, field definitions and simulation distribution.</p>
-<p>The motivation is that representations of spatial structure, gradients and coupled field evolution may be useful across PDE-governed systems. This is a research hypothesis rather than proof of shared physical laws: a pretrained classical model does not automatically enforce the relativistic energy-momentum tensor, nuclear equation of state or viscous dynamics.</p>
-<h3>B. Interface adaptation and weight transfer</h3>
-<p>The source interface takes four channels; the target requires energy density, pressure, temperature, three stored flow components and a recorded-cell mask. Only matching parameter tensors can be initialized directly from the original checkpoint. Four mismatched interface tensors are newly initialized; the adapted model contains 20,779,880 trainable parameter scalars, of which approximately 99.94% are shape-compatible with the pretrained checkpoint.</p>
-<p>All compatible pretrained parameters provide initialization, not frozen features. The newly initialized interface learns target-domain field semantics; the rest of the model is also updated. We use full fine-tuning rather than LoRA or an adapter-only strategy.</p>
-<h3>C. Full fine-tuning on nuclear simulations</h3>
-<p>The supervised target samples are pairs of MUSIC fields at two proper times from the same event. Given initial transferred weights θ<sub>0</sub>, the optimization updates all model weights using the masked prediction objective in Eq. (2). The aim is to minimize empirical target-domain loss while retaining useful information encoded in the source initialization.</p>
-<p>The adapted interfaces and normalization parameters require flexibility to accommodate new channel meanings and ranges, while lower backbone updates can limit abrupt modification of pretrained features. The optimized recipe therefore assigns the backbone 5 × 10<sup>−5</sup> and the interface/normalization groups 5 × 10<sup>−4</sup>, a tenfold difference at initialization, followed by cosine decay.</p>
-<h3>D. What constitutes evidence of transfer?</h3>
-<p>Successful optimization of a transferred checkpoint shows that the model can be adapted to this target mapping. Improved RMSE with a larger target-domain pool documents progress in the adapted model, but does not identify how much benefit comes specifically from pretraining rather than architecture, data, or optimization.</p>
-<p>A controlled causal test must train randomly initialized Poseidon-T and pretrained Poseidon-T on identical event splits, optimization budgets and multiple seeds. Comparing against FNO alone cannot isolate the value of source-domain knowledge. The present work establishes feasibility and motivates that next test.</p>
-<h2>IV. Training configurations and baseline comparisons</h2>
-<div class="tablewrap"><table><caption><b>Table I.</b> Training configurations and completed epochs.</caption><thead><tr><th>Stage</th><th>Training events</th><th>Epochs</th><th>Purpose</th></tr></thead><tbody><tr><td>Pilot</td><td>44</td><td>3</td><td>Adaptation and technical feasibility</td></tr><tr><td>Expansion</td><td>186</td><td>10</td><td>Illustrative validation event</td></tr><tr><td>Comparison</td><td>186</td><td>10</td><td>Matched-data FNO benchmark</td></tr><tr><td>Optimization</td><td>186</td><td>30</td><td>Differential fine-tuning rates</td></tr><tr><td><b>Scaling</b></td><td><b>5,000</b></td><td><b>8/10</b></td><td>Expand learning pool; preserve evaluation events</td></tr></tbody></table></div>
-<h3>A. Initial transfer feasibility</h3>
-<p>The 64-event pilot (44/10/10 training/validation/test) ran for three epochs on a Colab Tesla T4, batch size one with learning rate 3 × 10<sup>−4</sup>. Validation composite loss fell from 1.2170 to 0.2268. An expanded pilot used 186 training events and ten epochs; in the illustrative validation event hydro_results_144, temperature RMSE decreased from 6.620 to 4.101 MeV (38.05%) and IoU increased from 0.5114 to 0.7143. These are single-event results, not population estimates.</p>
-<h3>B. Controlled FNO comparison</h3>
-<p>Both models trained on 186 events for ten epochs using AdamW at 3 × 10<sup>−4</sup>. FNO obtained 3.217 MeV versus 3.528 MeV for Poseidon-T on the 30-event subset; persistence was 25.374 MeV. The reported paired mean RMSE difference (Poseidon minus FNO) was +0.311 MeV, with a bootstrap 95% interval [0.048, 0.649].</p>
-<h3>C. Optimized fine-tuning</h3>
-<p>For longer training, the 186-event split remained fixed and both models trained for 30 epochs. Poseidon-T used lower backbone and higher adaptation rates, cosine scheduling and gradient clipping. FNO retained the constant 3 × 10<sup>−4</sup> rate. Best validation checkpoints were FNO epoch 26 and Poseidon-T epoch 9.</p>
-<p>FNO improved to 2.990 MeV while Poseidon-T reached 3.461 MeV. The reported paired difference of +0.471 MeV (95% bootstrap interval [0.277, 0.723]) favored FNO. Continued decrease of training loss while validation loss increased after epoch nine was consistent with overfitting on the small training pool.</p>
-
-<figure><a href="figures/fig01_historical_fields.png"><img src="figures/fig01_historical_fields.png" alt="Temperature fields after training on 186 events for development event hydro_results_1874. From left: MUSIC temperature at 0.4 and 0.8 fm/c, FNO and Poseidon-T predictions at 0.8 fm/c, and absolute errors on recorded reference cells." loading="lazy"></a><figcaption><b>Fig. 2.</b> Temperature fields after training on 186 events for development event hydro_results_1874. From left: MUSIC temperature at 0.4 and 0.8 fm/c, FNO and Poseidon-T predictions at 0.8 fm/c, and absolute errors on recorded reference cells.</figcaption></figure>
-<h2>V. Fine-tuning on 5,000 events</h2>
-<h3>A. Expanded training allocation</h3>
-<p>The hypothesis is that fine-tuning the transferred Poseidon-T on a broader nuclear hydrodynamics event pool can improve its adaptation to the target domain. The training pool retains the historical 186 events and reaches 5,000 eligible events (26.88×). All 70 historical validation/evaluation events are excluded from training. New disjoint validation and holdout allocations are reserved deterministically per centrality bin, approximately 2% each relative to the new training allocation.</p>
-<p>Validation used the historical validation events plus the new validation events. The exact realized bin counts, new split sizes and event hashes are not available in the supplied aggregate evidence. They must be recovered from the runtime manifests before an independent holdout analysis.</p>
-<h3>B. Optimization and checkpoint selection</h3>
-<p>The adapted pretrained model was fully fine-tuned using AdamW, FP32 and batch size one, with a backbone rate of 5 × 10<sup>−5</sup> and interface/normalization rates of 5 × 10<sup>−4</sup>. Cosine decay had a minimum multiplier of 0.05; gradient norm was clipped at 1.0. Weight decay was 0.01, seed 42 and the planned horizon ten epochs.</p>
-<p>The Colab GPU session disconnected during epoch nine. Eight epochs completed (40,000 training-event presentations). The best checkpoint was epoch seven (35,000 presentations) at composite validation loss 0.136593. Epoch eight loss was 0.136606, and its temperature RMSE was slightly lower. Early stopping did not terminate the run.</p>
-<figure><a href="figures/study_fig02_learning_curves.png"><img src="figures/study_fig02_learning_curves.png" alt="Training and validation loss for 186 and 5,000 training events. Dashed lines indicate the selected checkpoints at epochs nine and seven, respectively. Validation samples and normalization differ between the two configurations." loading="lazy"></a><figcaption><b>Fig. 3.</b> Training and validation loss for 186 and 5,000 training events. Dashed lines indicate the selected checkpoints at epochs nine and seven, respectively. Validation samples and normalization differ between the two configurations.</figcaption></figure>
-<figure><a href="figures/fig03_validation_diagnostics.png"><img src="figures/fig03_validation_diagnostics.png" alt="Validation temperature error, support mask overlap and learning rates for the 5,000-event training set. The minimum composite validation loss occurred at epoch seven." loading="lazy"></a><figcaption><b>Fig. 4.</b> Validation temperature error, support mask overlap and learning rates for the 5,000-event training set. The minimum composite validation loss occurred at epoch seven.</figcaption></figure>
-<h2>VI. Temperature and spatial support predictions</h2>
-<div class="tablewrap"><table><caption><b>Table II.</b> Mean event-wise metrics for the preserved development subsets (30 and reserved 10). Lower temperature errors and higher support IoU are desirable. Values are rounded from reported aggregate results.</caption><thead><tr><th>Epochs / model</th><th>Train n</th><th>Dev n</th><th>RMSE (MeV) ↓</th><th>MAE (MeV) ↓</th><th>IoU ↑</th></tr></thead><tbody><tr><td>Persistence</td><td>—</td><td>30</td><td>25.374</td><td>20.105</td><td>0.662</td></tr><tr><td>10 epochs / FNO</td><td>186</td><td>30</td><td>3.217</td><td>2.582</td><td>0.575</td></tr><tr><td>10 epochs / Poseidon-T</td><td>186</td><td>30</td><td>3.528</td><td>2.840</td><td>0.602</td></tr><tr><td>30 epochs / FNO</td><td>186</td><td>30</td><td>2.990</td><td>2.397</td><td>0.645</td></tr><tr><td>30 epochs / Poseidon-T</td><td>186</td><td>30</td><td>3.461</td><td>2.785</td><td>0.638</td></tr><tr><td><b>8 epochs / Poseidon-T</b></td><td><b>5,000</b></td><td>30</td><td><b>2.801</b></td><td><b>2.260</b></td><td><b>0.726</b></td></tr><tr><td>30 epochs / FNO</td><td>186</td><td>10</td><td>3.318</td><td>2.652</td><td>0.689</td></tr><tr><td>30 epochs / Poseidon-T</td><td>186</td><td>10</td><td>3.530</td><td>2.867</td><td>0.678</td></tr><tr><td><b>8 epochs / Poseidon-T</b></td><td><b>5,000</b></td><td>10</td><td><b>3.074</b></td><td><b>2.525</b></td><td><b>0.767</b></td></tr></tbody></table></div>
-<figure><a href="figures/study_fig04_development_benchmark.png"><img src="figures/study_fig04_development_benchmark.png" alt="Temperature errors and spatial support overlap on 30 development events. Table II also includes the persistence baseline." loading="lazy"></a><figcaption><b>Fig. 5.</b> Temperature errors and spatial support overlap on 30 development events. Table II also includes the persistence baseline.</figcaption></figure>
-<figure><a href="figures/study_fig05_two_development_sets.png"><img src="figures/study_fig05_two_development_sets.png" alt="Mean temperature error on the two development subsets by model and training set size." loading="lazy"></a><figcaption><b>Fig. 6.</b> Mean temperature error on the two development subsets by model and training set size.</figcaption></figure>
-<p>On the 30-event subset, the larger Poseidon-T training configuration reduced temperature RMSE by 19.07% and mean absolute error by 18.87% relative to the 30-epoch Poseidon-T configuration. On the second subset of ten events, RMSE fell from 3.530 to 3.074 MeV.</p>
-<h2>VII. Training time and inference latency</h2>
-<div class="tablewrap"><table><caption><b>Table III.</b> Training time and single-event inference latency on a Tesla T4 (FP32, batch size one, ten warmups and 30 repeats for inference).</caption><thead><tr><th>Run</th><th>Train loop time</th><th>Median GPU inference / event</th></tr></thead><tbody><tr><td>10 epochs / FNO / Poseidon-T</td><td>26.64 s / 488.49 s</td><td>2.41 / 57.32 ms</td></tr><tr><td>30 epochs / FNO / Poseidon-T</td><td>78.20 s / 1,473.57 s</td><td>2.51 / 58.76 ms</td></tr><tr><td>8 epochs / Poseidon-T</td><td>10,806.96 s (3.00 h)</td><td>Not measured comparably</td></tr></tbody></table></div>
-<h2>VIII. Conclusion</h2>
-<p>We fine-tuned Poseidon-T on 5,000 events from approximately <strong>14 GB of simulated Ne+Ne collision data</strong> at CERN LHC energies. As Table III shows, the training loop took <strong>approximately three hours for eight epochs</strong>. The model predicted the temperature distribution and spatial extent of the plasma over a 0.4 fm/c interval.</p>
-<p>We plan to extend DeepNuclear-VI training to simulations of other light- and heavy-ion collisions studied at CERN. We will use the Ne+Ne run as a baseline for estimating the compute required for each additional dataset and test how well the model predicts plasma evolution in previously unseen collision systems.</p>
-<h2>References</h2>
-<p>[1] MUSIC documentation, <i>Relativistic hydrodynamics</i>. <a href="https://webhome.phy.duke.edu/~jp401/music_manual/hydro.html">MUSIC manual</a>.</p>
-<p>[2] Z. Li et al., <i>Fourier Neural Operator for Parametric Partial Differential Equations</i>, arXiv:2010.08895. <a href="https://arxiv.org/abs/2010.08895">arXiv</a>.</p>
-<p>[3] M. Herde et al., <i>Poseidon: Efficient Foundation Models for PDEs</i>, arXiv:2405.19101 (2024). <a href="https://arxiv.org/abs/2405.19101">arXiv</a>; <a href="https://github.com/camlab-ethz/poseidon">code</a>.</p>
-<p>[4] D. Stewart and J. Putschke, <i>Fast prediction of the hydrodynamic QGP evolution in ultra-relativistic heavy-ion collisions using Fourier Neural Operators</i>, arXiv:2507.23598v1 (reference manuscript provided). <a href="https://arxiv.org/abs/2507.23598">arXiv</a>.</p>
-<p>[5] <i>Event-by-event hydrodynamic evolution for 20Ne+20Ne @ 5.36 TeV from IP-Glasma + JIMWLK + MUSIC + UrQMD framework</i>, Zenodo. <a href="https://doi.org/10.5281/zenodo.15750450">doi:10.5281/zenodo.15750450</a>.</p>
-<p>[6] ColliderAI, <a href="source/experiment_record.md">Ne+Ne training and evaluation records</a>, 29 December 2026.</p>
-</article>
-<footer>ColliderAI Research &middot; 29 December 2026</footer>
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foundation model for nuclear hydrodynamics | Bjorken-one</title><meta name="description" content="Bjorken-one is a compact physics-aware nuclear hydrodynamics foundation-model research prototype, with measured 186- and 5000-event studies.">
+<meta name="theme-color" content="#092535"><meta property="og:title" content="Foundation model for nuclear hydrodynamics | Bjorken-one"><meta property="og:description" content="Bjorken-one is a compact physics-aware nuclear hydrodynamics foundation-model research prototype, with measured 186- and 5000-event studies."><meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="assets/favicon.png"></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">B</span><span>Bjorken-one<small>ColliderAI research</small></span></a><nav aria-label="Main navigation" class="nav"><a href="index.html" aria-current="page">Home</a><a href="architecture.html">Architecture</a><a href="pilot.html">186-event study</a><a href="scale.html">5,000-event study</a><a href="roadmap.html">Model roadmap</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div class="hero-grid"><div><div class="eyebrow">Nuclear hydrodynamics · Physics-aware neural operator</div>
+<h1>Bjorken-one</h1><h2>A foundation model for nuclear hydrodynamics</h2>
+<p>A compact, from-scratch scientific model learning the early evolution of quark–gluon plasma in ultrarelativistic heavy-ion collisions. Built to explore how physics-informed AI can accelerate nuclear-matter research.</p>
+<div class="button-row"><a class="btn primary" href="scale.html">See the 5,000-event results →</a><a class="btn secondary" href="architecture.html">Explore the architecture</a></div></div>
+<div class="hero-side"><span>Scientific setting</span><strong>²⁰Ne + ²⁰Ne</strong><span>√s<sub>NN</sub> = 5.36 TeV</span><strong>τ = 0.4 → 0.8 fm/c</strong><span>Six evolving physical fields + recorded support</span><strong>Trained from scratch</strong><span>Foundation-model research prototype</span></div></div>
+<figure class="hero-figure"><a href="assets/temperature-event.png" aria-label="Open full-resolution temperature figure"><img src="assets/temperature-event.png" alt="Actual MUSIC initial and target temperature, Bjorken-one predicted temperature and error for hydro_results_1874"></a><figcaption>Actual 5,000-event checkpoint prediction · hydro_results_1874 · MUSIC target support · temperatures in MeV. Not an experimental detector image.</figcaption></figure>
+</div></div>
+<div class="metrics"><div class="wrap metric-row"><div class="metric"><strong>6.72M</strong><span>Tiny model parameters</span></div><div class="metric"><strong>5,000</strong><span>Training collisions</span></div><div class="metric"><strong>2.966 MeV</strong><span>Development temperature RMSE</span></div><div class="metric"><strong>33.2%</strong><span>Lower RMSE than the 186-event run</span></div></div></div>
+<section class="section"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Research motivation</div><h2>From numerical solutions to learned evolution</h2></div></div><p class="lead">The MUSIC solver evolves relativistic hydrodynamic fields numerically. Bjorken-one learns an approximation to these simulations: it takes a recorded early snapshot and predicts the later state, with a gated empirical thermodynamic closure linking energy density, pressure and temperature.</p>
+<div class="flow"><div class="step"><strong>Archived MUSIC input</strong><p>Six fields and recorded-cell mask at 0.4 fm/c.</p></div><div class="step"><strong>Bjorken-one Tiny</strong><p>Local-window and pooled-global attention, residual field decoding and EoS regularization.</p></div><div class="step"><strong>Predicted later state</strong><p>Physics fields and support at 0.8 fm/c, evaluated against the numerical solution.</p></div></div>
+<div class="note"><strong>Scope of evidence.</strong> The model is a scientific foundation-model prototype, not yet a general-purpose foundation model. The present validation is limited to a fixed time interval, one collision system and previously evaluated development events. No live MUSIC replacement or speedup is established.</div>
+</div></section>
+<section class="section alt"><div class="wrap"><div class="section-heading"><div><div class="eyebrow">Measured milestone</div><h2>Scaling one model, from 186 to 5,000 events</h2></div><p>The same historical evaluation IDs show improvement in temperature prediction under the larger training protocol.</p></div>
+<div class="grid2"><div><figure class="figure"><a href="assets/scaling-rmse.png" aria-label="Open full-resolution figure"><img src="assets/scaling-rmse.png" alt="Temperature RMSE for the 186- and 5000-event Bjorken-one runs on both development sets" loading="lazy"></a><figcaption>Mean event-wise temperature RMSE; lower is better. The two runs also differ in epoch budget, training-event composition, normalization and empirical EoS sampling.</figcaption></figure></div><div class="tile"><h3>What the larger run achieved</h3><div class="big">4.442 → 2.966 MeV</div><p>On 30 preserved development collisions. On the reserved ten events, RMSE improved from 4.848 to 3.071 MeV (36.7% reduction).</p><p style="margin-top:14px">The 5,000-event run finished all ten epochs on a Tesla T4 and selected epoch eight by shared validation loss. Not every field improved; pressure RMSE increased.</p><a class="link" href="scale.html">Read the evidence and limitations →</a></div></div></div></section>
+<section class="section"><div class="wrap"><div class="section-heading"><h2>Research documentation</h2></div><div class="grid4">
+<div class="tile"><h3>Architecture</h3><p>Tokenization, local and global attention, field decoding, and the physics objective.</p><a class="link" href="architecture.html">Model design →</a></div>
+<div class="tile"><h3>186-event study</h3><p>Initial from-scratch training, thermodynamic gate and reference-field metrics.</p><a class="link" href="pilot.html">Pilot results →</a></div>
+<div class="tile"><h3>5,000-event study</h3><p>Full training evidence, spatial maps, field errors and compute measurements.</p><a class="link" href="scale.html">Scale results →</a></div>
+<div class="tile"><h3>Medium and large</h3><p>Proposed parameter scaling, GPU sizing and plans for future pretraining.</p><a class="link" href="roadmap.html">Roadmap →</a></div>
+</div></div></section></main>
+<footer class="footer"><div class="wrap"><div><strong>Bjorken-one · ColliderAI</strong><p>Research prototype for relativistic nuclear hydrodynamics. Results are from archived MUSIC simulations. Research documentation updated 31 December 2026.</p></div><div class="footer-links"><a href="https://doi.org/10.5281/zenodo.15750450">Public dataset</a><a href="https://webhome.phy.duke.edu/~jp401/music_manual/hydro.html">MUSIC documentation</a><a href="roadmap.html">Research roadmap</a></div></div></footer>
+</body></html>

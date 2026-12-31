@@ -1,0 +1,3 @@
+field,coverage,normalized_rmse,rmse_display,enabled,lambda_eos
+pressure,0.9989085749627096,2.7100549235059626e-06,4.0545406e-06,True,0.25
+temperature,0.9989085749627096,1.5356100516740317e-05,0.000685771,True,0.1

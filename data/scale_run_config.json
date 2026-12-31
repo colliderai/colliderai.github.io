@@ -1,0 +1,78 @@
+{
+  "data_fingerprint": "d578ae8a175575e2ea43fe39a74ad3da3978db65519efebf8037d8a6f43f9e80",
+  "seed": 42,
+  "train_count": 5000,
+  "split_sizes": {
+    "train": 5000,
+    "old_validation": 30,
+    "new_validation": 100,
+    "development_30": 30,
+    "development_reserved_10": 10,
+    "new_holdout": 100
+  },
+  "max_epochs": 10,
+  "patience": 3,
+  "min_delta": 0.0001,
+  "batch_size": 1,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "precision": "FP32",
+  "grid": 128,
+  "tau": [
+    0.4,
+    0.8
+  ],
+  "field_weights": [
+    1.5,
+    2.0,
+    1.0,
+    1.5,
+    1.5,
+    1.5
+  ],
+  "eos_weights": [
+    0.25,
+    0.1
+  ],
+  "eos_active": [
+    true,
+    true
+  ],
+  "eos_bins": 512,
+  "eos_sample_cap": 2000000,
+  "eos_sampled_cells": 2000000,
+  "eos_total_train_cells": 2278673,
+  "eos_min_coverage": 0.9,
+  "eos_max_nrmse": 0.1,
+  "eos_table_sha256": "660e045ed4cd9aad64378617cd4e26df1f30f5a6443d6b2dd519b7cd631d3e10",
+  "mu": [
+    2.334475517272949,
+    0.5289466977119446,
+    0.18902774155139923,
+    2.2097550754551776e-05,
+    -0.0022539584897458553,
+    -1.5715764675405808e-05
+  ],
+  "sd": [
+    5.4000935554504395,
+    1.4961100816726685,
+    0.044657886028289795,
+    0.5564591884613037,
+    0.5508595705032349,
+    0.08193957060575485
+  ],
+  "positive_mask_weight": 70.06114624265923,
+  "selection": "shared unweighted MSE plus 0.2 weighted BCE",
+  "initial_torch": "2.14.1+cu130",
+  "initial_device": "cuda",
+  "model": "Bjorken-one Tiny",
+  "architecture": {
+    "patch": 4,
+    "embedding": 256,
+    "heads": 8,
+    "depth": 8,
+    "window": 8,
+    "pool": 4
+  },
+  "source_run": "Experiment 07; original data fingerprint retained"
+}

@@ -1,0 +1,7 @@
+centrality_bin,development_30,development_reserved_10,new_holdout,new_validation,old_validation,train
+C40-50,0,0,6,6,0,290
+C50-60,0,0,20,20,0,960
+C60-70,0,0,20,20,0,960
+C70-80,0,0,20,20,0,960
+C80-90,0,0,20,20,0,960
+C90-100,30,10,14,14,30,870

@@ -1,0 +1,4 @@
+split,model,events,temperature_mean_event_rmse,temperature_mean_event_mae,temperature_pooled_rmse,mean_mask_iou,mean_mask_precision,mean_mask_recall
+old_validation,Bjorken-one Tiny,30,4.8632,3.8776,4.9685,0.7287,0.7305,0.9965
+development_30,Bjorken-one Tiny,30,4.4418,3.6243,4.6034,0.6527,0.6535,0.9962
+development_reserved_10,Bjorken-one Tiny,10,4.8481,3.9558,4.8191,0.708,0.7104,0.9965
